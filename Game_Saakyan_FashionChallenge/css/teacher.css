@@ -1,0 +1,62 @@
+.fc-teacher {
+    width: 92%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 40px 0 60px;
+}
+
+/* Заголовок страницы преподавателя */
+.fc-teacher h1 {
+    font: 700 48px/0.95 'Playfair Display', serif;
+    color: var(--fc-dark);
+    margin: 14px 0 18px;
+}
+
+/* Список карточек преподавателей */
+.fc-teacher-list {
+    list-style: none;
+    margin: 26px 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+}
+
+/* Карточка отдельного преподавателя */
+.fc-teacher-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: #fff;
+    border: 1px solid var(--fc-line);
+    border-radius: 18px;
+    padding: 16px 22px;
+}
+
+/* Имя преподавателя в карточке */
+.fc-teacher-list h3 {
+    margin: 0 0 2px;
+    font: 700 18px 'Playfair Display', serif;
+}
+
+/* Дополнительная информация о преподавателе */
+.fc-teacher-list p {
+    margin: 0;
+    font: 13px 'Inter', sans-serif;
+    color: var(--fc-text-soft);
+}
+
+/* Блок кнопок действий в карточке */
+.fc-teacher-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 820px) {
+    /* На узких экранах карточка выстраивается в колонку */
+    .fc-teacher-list li {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

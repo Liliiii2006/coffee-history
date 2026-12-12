@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результаты - Fashion Challenge</title>
+    <link rel="stylesheet" href="css/site.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/result.css">
+</head>
+<body>
+    <header>
+        <a href="../index.html" class="logo">
+            <span class="logo-bean"></span>
+            <span class="logo-text">Зерно</span>
+        </a>
+        <nav class="nav-links">
+            <a href="../projects.html" class="nav-link">Учебные проекты</a>
+            <a href="index.html" class="nav-link active">Курсовая</a>
+            <a href="../index.html" class="nav-link">Главная</a>
+        </nav>
+    </header>
+
+    <main class="fc-result">
+        <section id="resultCard" class="fc-result-card" hidden>
+            <p id="resultBadge" class="fc-badge" hidden>Режим проверки: результат не записан в рейтинг</p>
+            <p class="fc-sub">Игра завершена</p>
+            <h1 id="resName">Игрок</h1>
+            <p id="resVerdict" class="fc-lead"></p>
+            <div class="fc-stats">
+                <div><b id="resScore">0</b><span>очков</span></div>
+                <div><b id="resCorrect">0</b><span>правильных ответов</span></div>
+                <div><b id="resWrong">0</b><span>ошибок</span></div>
+                <div><b id="resLevels">0 из 3</b><span>пройдено уровней</span></div>
+                <div><b id="resTime">0:00</b><span>время игры</span></div>
+            </div>
+            <div class="fc-result-buttons">
+                <button id="btnAgain" class="btn" type="button">Играть снова</button>
+                <button id="btnOtherName" class="fc-btn fc-btn--ghost" type="button">Играть с другим именем</button>
+                <a id="linkMenu" class="fc-btn fc-btn--ghost" href="index.html">Главное меню</a>
+            </div>
+        </section>
+
+        <section id="noResult" class="fc-result-card" hidden>
+            <h1>Пока нет результата</h1>
+            <p class="fc-lead">Сыграй хотя бы одну игру, и здесь появится итог.</p>
+            <div class="fc-result-buttons"><a class="btn" id="linkPlay" href="index.html">Главное меню</a></div>
+        </section>
+
+        <section class="fc-rating">
+            <h2>Рейтинг игроков</h2>
+            <div class="fc-table-wrap">
+                <table>
+                    <thead><tr><th>#</th><th>Игрок</th><th>Очки</th><th>Время</th><th>Дата</th></tr></thead>
+                    <tbody id="ratingBody"></tbody>
+                </table>
+                <p id="ratingEmpty" class="fc-empty" hidden>Пока никто не сыграл. Будь первым!</p>
+            </div>
+            <button id="btnClearRating" class="fc-btn fc-btn--ghost" type="button">Очистить рейтинг</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Мой сайт · Курсовая работа - Fashion Challenge</p>
+    </footer>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/result.js"></script>
+</body>
+</html>

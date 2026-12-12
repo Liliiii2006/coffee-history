@@ -1,0 +1,142 @@
+/* Страница результатов и рейтинга */
+.fc-result {
+    width: 92%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 36px 0 60px;
+}
+
+/* Карточка с итогами теста */
+.fc-result-card {
+    background: #fff;
+    border: 1px solid var(--fc-line);
+    border-radius: 28px;
+    padding: 36px;
+    text-align: center;
+    box-shadow: var(--fc-shadow);
+    animation: fcPop .5s;
+}
+
+/* Заголовок с результатом в карточке */
+.fc-result-card h1 {
+    font: 700 52px 'Playfair Display', serif;
+    color: var(--fc-dark);
+    margin: 0 0 8px;
+    word-break: break-word;
+}
+
+/* Бейдж статуса результата */
+.fc-result-card .fc-badge {
+    margin-bottom: 14px;
+    background: var(--fc-bad);
+    color: #fff;
+}
+
+/* Сетка статистики */
+.fc-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin: 26px 0;
+}
+
+/* Отдельный блок статистики */
+.fc-stats div {
+    background: var(--fc-cream);
+    border: 1px solid var(--fc-line);
+    border-radius: 16px;
+    padding: 16px 8px;
+}
+
+/* Числовое значение статистики */
+.fc-stats b {
+    display: block;
+    font: 700 34px 'Playfair Display', serif;
+    color: var(--fc-dark);
+}
+
+/* Подпись под значением статистики */
+.fc-stats span {
+    font: 12px 'Inter', sans-serif;
+    color: var(--fc-text-soft);
+}
+
+/* Блок кнопок под карточкой результата */
+.fc-result-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Кнопки в блоке результата */
+.fc-result-buttons .btn {
+    border: none;
+    cursor: pointer;
+    align-self: auto;
+}
+
+/* Секция рейтинга */
+.fc-rating {
+    margin-top: 50px;
+}
+
+/* Заголовок секции рейтинга */
+.fc-rating h2 {
+    font: 700 38px 'Playfair Display', serif;
+    color: var(--fc-dark);
+    margin: 0 0 22px;
+}
+
+/* Обёртка таблицы рейтинга */
+.fc-table-wrap {
+    background: #fff;
+    border: 1px solid var(--fc-line);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+/* Таблица рейтинга */
+.fc-rating table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 14px 'Inter', sans-serif;
+}
+
+/* Заголовки таблицы рейтинга */
+.fc-rating th {
+    background: var(--fc-dark);
+    color: var(--fc-cream);
+    text-align: left;
+    padding: 12px 16px;
+    font-weight: 600;
+}
+
+/* Ячейки таблицы рейтинга */
+.fc-rating td {
+    padding: 11px 16px;
+    border-top: 1px solid var(--fc-line);
+    color: var(--fc-text-soft);
+}
+
+/* Выделение первой строки (лидера) таблицы */
+.fc-rating tbody tr:first-child td {
+    font-weight: 700;
+    color: var(--fc-dark);
+    background: var(--fc-soft);
+}
+
+@media (max-width: 600px) {
+    /* Уменьшение заголовка результата на мобильных */
+    .fc-result-card h1 {
+        font-size: 36px;
+    }
+
+    /* Компактные отступы и шрифт в таблице на мобильных */
+    .fc-rating td,
+    .fc-rating th {
+        padding: 8px;
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion - Курсовая работа</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="css/site.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+    <!-- Фон -->
+    <div class="fc-bg" aria-hidden="true">
+
+        <svg class="fc-bg-seams" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path class="seam seam--1" d="M-50 700 C 250 560, 420 860, 720 700 S 1200 520, 1500 640"/>
+            <path class="seam seam--2" d="M-50 220 C 300 330, 520 80, 860 210 S 1250 330, 1500 160"/>
+            <path class="seam seam--3" d="M-50 460 C 200 380, 460 540, 740 440 S 1180 400, 1500 500"/>
+        </svg>
+
+        <span class="fc-button" style="--x:6%;  --y:18%; --s:46px; --d:0s;  --t:19s"></span>
+        <span class="fc-button" style="--x:90%; --y:12%; --s:70px; --d:-6s; --t:26s"></span>
+        <span class="fc-button" style="--x:80%; --y:72%; --s:38px; --d:-3s; --t:22s"></span>
+        <span class="fc-button" style="--x:14%; --y:80%; --s:60px; --d:-9s; --t:28s"></span>
+        <span class="fc-button" style="--x:50%; --y:6%;  --s:30px; --d:-12s;--t:24s"></span>
+    </div>
+
+    <header>
+        <a href="../index.html" class="logo">
+            <span class="logo-bean"></span>
+            <span class="logo-text">Зерно</span>
+        </a>
+        <nav class="nav-links">
+            <a href="../projects.html" class="nav-link">Учебные проекты</a>
+            <a href="index.html" class="nav-link active">Курсовая</a>
+            <a href="../index.html" class="nav-link">Главная</a>
+        </nav>
+    </header>
+
+    <main class="fc-menu">
+        <section class="fc-menu-hero">
+            <div class="fc-menu-text">
+                <p class="fc-sub">Курсовая работа</p>
+                <h1>Fashion<br>Challenge</h1>
+                <p class="fc-lead">Подбирай одежду по цвету и сезону, собирай образы для кукол и рисуй собственные вещи прямо в игре.</p>
+
+                <form id="startForm" class="fc-start" autocomplete="off">
+                    <input id="playerName" type="text" maxlength="20" placeholder="Твоё имя">
+                    <div class="fc-start-buttons">
+                        <button type="submit" class="btn fc-start-btn">Начать игру</button>
+                        <a href="result.html?view=rating" class="fc-link-btn">Рейтинг игроков</a>
+                    </div>
+                </form>
+                <p class="fc-teacher-link"><a href="teacher.html">Режим преподавателя</a></p>
+            </div>
+            <div class="fc-menu-dolls">
+                <img src="assets/menu/brunette.png" alt="Брюнетка">
+                <img src="assets/menu/blonde.png" alt="Блондинка">
+                <img src="assets/menu/redhead.png" alt="Рыжая">
+            </div>
+        </section>
+
+        <section class="fc-rules">
+            <h2>Правила игры</h2>
+            <div class="fc-rules-grid">
+                <article><span>01</span><h3>Fashion Beginner</h3><p>Найди вещь по одному условию (цвет или сезон) и перетащи её на куклу. +100 очков, ошибка −20. 30 секунд на задание.</p></article>
+                <article><span>02</span><h3>Fashion Stylist</h3><p>Условий несколько: цвет, сезон, образ из двух вещей. +150 очков, ошибка −30. 25 секунд, не больше трёх ошибок.</p></article>
+                <article><span>03</span><h3>Fashion Designer</h3><p>Нарисуй одежду в Canvas, сохрани и надень на куклу. +200 очков, ошибка −50. На рисунок есть до 90 секунд.</p></article>
+            </div>
+            <ul class="fc-rules-list">
+                <li>Следующий уровень открывается после успешного прохождения предыдущего: нужно выполнить 2 задания из 3.</li>
+                <li>Перетаскивай вещи мышью. Двойной клик по вещи надевает её, двойной клик по надетой вещи снимает.</li>
+                <li>Наведи мышь на вещь, чтобы увидеть её цвет, сезон и категорию.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Мой сайт · Курсовая работа - Fashion Challenge</p>
+    </footer>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игра - Fashion Challenge</title>
+    <link rel="stylesheet" href="css/site.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/canvas.css">
+</head>
+<body>
+    <header>
+        <a href="../index.html" class="logo">
+            <span class="logo-bean"></span>
+            <span class="logo-text">Зерно</span>
+        </a>
+        <nav class="nav-links">
+            <a href="../projects.html" class="nav-link">Учебные проекты</a>
+            <a href="index.html" class="nav-link active">Курсовая</a>
+            <a href="../index.html" class="nav-link">Главная</a>
+        </nav>
+    </header>
+
+    <main class="fc-game">
+        <!-- Панель с именем, уровнем, очками и таймером -->
+        <section class="fc-hud">
+            <div><small>Игрок</small><b id="hudName">—</b><span class="fc-badge fc-badge--teacher">Режим проверки</span></div>
+            <div><small>Уровень</small><b id="hudLevel">—</b></div>
+            <div><small>Задание</small><b id="hudTask">—</b></div>
+            <div><small>Очки</small><b id="hudScore" class="fc-score">0</b></div>
+            <div class="fc-timer"><small>Время</small><b id="hudTimer">—</b><i><u id="timerBar"></u></i></div>
+        </section>
+
+        <div class="fc-stage">
+            <!-- Гардероб -->
+            <aside class="fc-wardrobe">
+                <h2>Гардероб</h2>
+                <div id="wardrobeTabs" class="fc-tabs">
+                    <button type="button" data-tab="all" class="is-active">Все</button>
+                    <button type="button" data-tab="top">Верх</button>
+                    <button type="button" data-tab="bottom">Низ</button>
+                    <button type="button" data-tab="dress">Платья</button>
+                    <button type="button" data-tab="mine">Мои</button>
+                </div>
+                <div id="wardrobeGrid" class="fc-grid"></div>
+            </aside>
+
+            <!-- Кукла -->
+            <section class="fc-center">
+                <div id="doll" class="fc-doll">
+                    <img id="dollBase" class="fc-doll-base" src="assets/dolls/brunette.png" alt="Кукла" draggable="false">
+                </div>
+                <div id="dollPicker" class="fc-doll-picker">
+                    <button type="button" data-doll="brunette">Брюнетка</button>
+                    <button type="button" data-doll="blonde">Блондинка</button>
+                    <button type="button" data-doll="redhead">Рыжая</button>
+                </div>
+            </section>
+
+            <!-- Задание и кнопки -->
+            <aside class="fc-side">
+                <div class="fc-task">
+                    <small>Твоё задание</small>
+                    <h2 id="taskText">Выбери уровень</h2>
+                    <ul id="slotList" class="fc-slots"></ul>
+                    <p id="taskHint" class="fc-hint"></p>
+                </div>
+                <button id="btnOpenEditor" class="fc-btn" type="button" hidden>✎ Нарисовать одежду</button>
+                <button id="btnFinishLevel" class="fc-btn fc-btn--ghost" type="button">Завершить уровень</button>
+                <button id="btnExit" class="fc-btn fc-btn--ghost" type="button">Выход</button>
+
+                <div id="teacherTools" class="fc-teacher-tools">
+                    <h3>Режим проверки</h3>
+                    <div class="fc-row">
+                        <button id="btnSkip" class="fc-btn fc-btn--small" type="button">Пропустить</button>
+                        <button id="btnReroll" class="fc-btn fc-btn--small" type="button">Другое задание</button>
+                    </div>
+                    <div id="jumpButtons" class="fc-row">
+                        <span>Перейти:</span>
+                        <button class="fc-btn fc-btn--small" type="button" data-i="1">1</button>
+                        <button class="fc-btn fc-btn--small" type="button" data-i="2">2</button>
+                        <button class="fc-btn fc-btn--small" type="button" data-i="3">3</button>
+                    </div>
+                    <button id="btnHint" class="fc-btn fc-btn--small" type="button">Подсветить ответ</button>
+                    <label class="fc-check"><input id="chkNoTimer" type="checkbox"> Без таймера</label>
+                    <a class="fc-link" href="teacher.html">← К выбору режима проверки</a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Выбор уровня -->
+    <div id="levelSelect" class="fc-overlay fc-levels">
+        <div class="fc-levels-box">
+            <h2>Выбери уровень</h2>
+            <div id="levelCards" class="fc-level-cards"></div>
+            <div class="fc-levels-actions">
+                <button id="btnSandbox" class="fc-btn" type="button" hidden>Canvas — проверка редактора</button>
+                <button id="btnFinishGame" class="fc-btn fc-btn--ghost" type="button">Завершить игру и посмотреть результат</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canvas-редактор одежды -->
+    <div id="editor" class="fc-overlay fc-editor">
+        <div class="fc-editor-box">
+            <h2>Редактор одежды</h2>
+            <p id="editorTask" class="fc-editor-task"></p>
+            <div class="fc-editor-body">
+                <div class="fc-canvas-wrap">
+                    <canvas id="drawCanvas" width="400" height="500"></canvas>
+                </div>
+                <div class="fc-editor-panel">
+                    <div class="fc-tools">
+                        <button id="toolBrush" class="fc-btn fc-btn--small is-active" type="button">Кисть</button>
+                        <button id="toolEraser" class="fc-btn fc-btn--small" type="button">Ластик</button>
+                        <button id="btnUndo" class="fc-btn fc-btn--small" type="button">↶ Отмена</button>
+                        <button id="btnClear" class="fc-btn fc-btn--small" type="button">Очистить</button>
+                    </div>
+                    <div class="fc-colors">
+                        <div id="swatches" class="fc-swatches"></div>
+                        <input id="brushColor" type="color" value="#c0392b" title="Свой цвет">
+                    </div>
+                    <label class="fc-size">Толщина: <b id="brushSizeLabel">8</b>
+                        <input id="brushSize" type="range" min="2" max="40" value="8">
+                    </label>
+
+                    <div class="fc-form">
+                        <h3>Характеристики вещи</h3>
+                        <label>Название <input id="clothName" type="text" maxlength="30" placeholder="Моя вещь"></label>
+                        <label>Категория <select id="clothCategory"></select></label>
+                        <label>Цвет <select id="clothColor"></select></label>
+                        <label>Сезон <select id="clothSeason"></select></label>
+                    </div>
+                    <div class="fc-editor-buttons">
+                        <button id="btnSaveCloth" class="fc-btn" type="button">Сохранить одежду</button>
+                        <button id="btnCloseEditor" class="fc-btn fc-btn--ghost" type="button">Вернуться в игру</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tooltip" class="fc-tooltip"></div>
+    <script src="assets/clothes/custom/clothes.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/wardrobe.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/level1.js"></script>
+    <script src="js/level2.js"></script>
+    <script src="js/level3.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/canvas.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>

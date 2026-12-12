@@ -15,10 +15,13 @@ body {
 header {
     display: flex;
     justify-content: space-between; /* логотип слева, ссылка справа */
-    align-items: center;            
+    align-items: center;        
     padding: 15px 40px;
     background: #FAF7F0;
     border-bottom: 1px solid #eadfce;
+    position: sticky;
+    top: 0;
+    z-index: 40;
 }
 
 /* Логотип */
@@ -54,6 +57,12 @@ header {
     background: #FAF7F0;
     border-radius: 50%;
 }
+/* отступы между ссылками */
+.nav-links{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
 
 /* Ссылка справа */
 .nav-link {
@@ -72,21 +81,6 @@ header {
     height: 900px;
     
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 .content {
