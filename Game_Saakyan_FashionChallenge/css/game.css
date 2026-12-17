@@ -3,7 +3,7 @@
     width: 96%;
     max-width: 1280px;
     margin: 0 auto;
-    padding: 18px 0 40px;
+    padding: 12px 0 20px;
 }
 
 /* Верхняя панель: игрок, уровень, очки, время */
@@ -14,9 +14,9 @@
     background: #fff;
     border: 1px solid var(--fc-line);
     border-radius: 20px;
-    padding: 14px 20px;
+    padding: 12px 18px;
     box-shadow: var(--fc-shadow);
-    margin-bottom: 18px;
+    margin-bottom: 14px;
 }
 
 /* Подписи в панели HUD */
@@ -85,8 +85,8 @@
 /* Сетка из трёх колонок: гардероб, кукла, задание */
 .fc-stage {
     display: grid;
-    grid-template-columns: 330px 1fr 300px;
-    gap: 18px;
+    grid-template-columns: minmax(240px, 320px) minmax(260px, 1fr) minmax(280px, 320px);
+    gap: 16px;
     align-items: start;
 }
 
@@ -97,7 +97,7 @@
     background: #fff;
     border: 1px solid var(--fc-line);
     border-radius: 20px;
-    padding: 18px;
+    padding: 16px;
     box-shadow: var(--fc-shadow);
 }
 
@@ -106,7 +106,7 @@
 .fc-task h2 {
     font: 700 22px 'Playfair Display', serif;
     color: var(--fc-dark);
-    margin: 0 0 12px;
+    margin: 0 0 10px;
 }
 
 /* Панель вкладок гардероба */
@@ -114,7 +114,7 @@
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 /* Кнопки вкладок гардероба */
@@ -137,12 +137,12 @@
     border-color: var(--fc-dark);
 }
 
-/* Сетка карточек одежды */
+/* Сетка карточек одежды: высота подстраивается под окно */
 .fc-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    max-height: 640px;
+    max-height: calc(100dvh - 300px);
     overflow-y: auto;
     padding-right: 4px;
 }
@@ -154,7 +154,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    min-height: 118px;
+    min-height: 108px;
     padding: 6px;
     border: 1px solid var(--fc-line);
     border-radius: 14px;
@@ -174,7 +174,7 @@
 /* Изображение на карточке */
 .fc-card img {
     width: 100%;
-    height: 78px;
+    height: 68px;
     object-fit: contain;
     pointer-events: none;
 }
@@ -224,19 +224,20 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 /* Кукла с пропорциями 1:2 и слоями одежды в процентах */
 .fc-doll {
     position: relative;
-    height: clamp(440px, 74vh, 780px);
+    height: min(72vh, 700px);
     aspect-ratio: 1 / 2;
     border-radius: 24px;
     background: radial-gradient(ellipse at 50% 40%, #fff, var(--fc-soft));
     border: 1px solid var(--fc-line);
     box-shadow: var(--fc-shadow);
     transition: box-shadow .3s;
+    max-width: 100%;
 }
 
 /* Кукла при перетаскивании над ней */
@@ -312,6 +313,8 @@
 .fc-doll-picker {
     display: flex;
     gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 /* Кнопки выбора куклы */
@@ -399,13 +402,39 @@
     font: 700 16px 'Playfair Display', serif;
 }
 
-/* Строка с элементами управления */
+/* Строка с элементами управления: кнопки в одну линию */
 .fc-row {
     display: flex;
     gap: 6px;
     align-items: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     font: 13px 'Inter', sans-serif;
+}
+
+/* Вторая строка с "Перейти:" тоже в одну линию, но переносится при нехватке места */
+#jumpButtons {
+    flex-wrap: wrap;
+}
+
+/* Кнопки внутри строки преподавателя — компактные */
+.fc-row .fc-btn--small {
+    padding: 6px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Круглые кнопки перехода 1, 2, 3 */
+#jumpButtons .fc-btn--small {
+    min-width: 32px;
+    padding: 6px 8px;
+    text-align: center;
+}
+
+/* Кнопка "Подсветить ответ" на всю ширину панели */
+#btnHint {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 13px;
 }
 
 /* Чекбокс с подписью */
@@ -420,7 +449,7 @@
 .fc-levels-box {
     background: var(--fc-cream);
     border-radius: 28px;
-    padding: 32px;
+    padding: 28px;
     max-width: 980px;
     width: 100%;
     box-shadow: var(--fc-shadow);
@@ -515,64 +544,53 @@
 
 /* Анимация появления элемента */
 @keyframes fcAppear {
-    from {
-        opacity: 0;
-        transform: scale(.85);
-    }
-    to {
-        opacity: 1;
-        transform: none;
-    }
+    from { opacity: 0; transform: scale(.85); }
+    to { opacity: 1; transform: none; }
 }
 
 /* Анимация изменения счёта */
 @keyframes fcScorePop {
-    0% {
-        transform: scale(1);
-    }
-    40% {
-        transform: scale(1.5);
-        color: var(--fc-accent);
-    }
-    100% {
-        transform: scale(1);
-    }
+    0% { transform: scale(1); }
+    40% { transform: scale(1.5); color: var(--fc-accent); }
+    100% { transform: scale(1); }
 }
 
 /* Анимация правильного действия */
 @keyframes fcGood {
-    0% {
-        box-shadow: 0 0 0 0 rgba(111, 138, 82, .7);
-    }
-    100% {
-        box-shadow: 0 0 0 40px rgba(111, 138, 82, 0);
-    }
+    0% { box-shadow: 0 0 0 0 rgba(111, 138, 82, .7); }
+    100% { box-shadow: 0 0 0 40px rgba(111, 138, 82, 0); }
 }
 
 /* Анимация всплывающего текста */
 @keyframes fcFloat {
-    from {
-        opacity: 1;
-        transform: translate(-50%, 0);
-    }
-    to {
-        opacity: 0;
-        transform: translate(-50%, -90px);
-    }
+    from { opacity: 1; transform: translate(-50%, 0); }
+    to { opacity: 0; transform: translate(-50%, -90px); }
 }
 
 /* Анимация сохранения элемента */
 @keyframes fcSaved {
-    0% {
-        transform: scale(.3) rotate(-10deg);
-        box-shadow: 0 0 0 0 rgba(165, 123, 85, .8);
+    0% { transform: scale(.3) rotate(-10deg); box-shadow: 0 0 0 0 rgba(165, 123, 85, .8); }
+    60% { transform: scale(1.15); box-shadow: 0 0 0 16px rgba(165, 123, 85, 0); }
+    100% { transform: none; }
+}
+
+/* На невысоких экранах уменьшаем высоту гардероба и куклы */
+@media (max-height: 820px) {
+    .fc-game {
+        padding: 8px 0 12px;
     }
-    60% {
-        transform: scale(1.15);
-        box-shadow: 0 0 0 16px rgba(165, 123, 85, 0);
+    .fc-hud {
+        padding: 8px 14px;
+        margin-bottom: 10px;
     }
-    100% {
-        transform: none;
+    .fc-hud b {
+        font-size: 16px;
+    }
+    .fc-grid {
+        max-height: calc(100dvh - 260px);
+    }
+    .fc-doll {
+        height: min(64vh, 600px);
     }
 }
 
@@ -592,6 +610,11 @@
     /* Блоки правой колонки делят пространство */
     .fc-side > * {
         flex: 1 1 220px;
+    }
+
+    /* Гардероб без жёсткого ограничения по высоте */
+    .fc-grid {
+        max-height: 420px;
     }
 }
 
@@ -613,6 +636,12 @@
 
     /* Уменьшенная высота куклы на мобильных */
     .fc-doll {
-        height: 480px;
+        height: 460px;
+    }
+
+    /* На телефоне гардероб прокручивается вместе со страницей */
+    .fc-grid {
+        max-height: none;
+        overflow: visible;
     }
 }
