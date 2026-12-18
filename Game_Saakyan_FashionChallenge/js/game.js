@@ -678,7 +678,7 @@ function jumpToTask(i) {
     nextTask();
 }
 
-// скачиваем png, его можно положить в assets/clothes/custom
+// скачиваем png, его можно положить в images/clothes/custom
 function downloadCloth(item) {
     var link = document.createElement('a');
     link.href = item.image;
@@ -707,7 +707,7 @@ function handleSaveCloth(item) {
         toast('Предмет добавлен в гардероб!', 'info');
     }, 700);
     setTimeout(function () {
-        toast('Файл ' + item.id + '.png скачан, положи его в assets/clothes/custom', 'info');
+        toast('Файл ' + item.id + '.png скачан, положи его в images/clothes/custom', 'info');
     }, 1400);
 
     if (task && !matchSpec(item, task.slots[0])) {
@@ -781,7 +781,7 @@ function renderDoll(justWornId) {
     for (var i = 0; i < layers.length; i++) {
         layers[i].remove();
     }
-    byId('dollBase').src = 'assets/dolls/' + session.doll + '.png';
+    byId('dollBase').src = '../images/dolls/' + session.doll + '.png';
 
         // сначала низ, потом верх, платье сверху
     var order = ['bottom', 'top', 'dress'];

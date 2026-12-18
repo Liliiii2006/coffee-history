@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Режим проверки - Fashion Challenge</title>
+    <link rel="stylesheet" href="../css/site.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/teacher.css">
+</head>
+<body>
+    <header>
+        <a href="../../index.html" class="logo">
+            <span class="logo-bean"></span>
+            <span class="logo-text">Зерно</span>
+        </a>
+        <nav class="nav-links">
+            <a href="../../projects.html" class="nav-link">Учебные проекты</a>
+            <a href="../index.html" class="nav-link active">Курсовая</a>
+            <a href="../../index.html" class="nav-link">Главная</a>
+        </nav>
+    </header>
+
+    <main class="fc-teacher">
+        <p class="fc-badge">Режим проверки</p>
+        <h1>Режим преподавателя</h1>
+        <p class="fc-lead">Все уровни открыты, задания можно пропускать. Тестовые результаты не попадают в рейтинг, а нарисованная одежда хранится отдельно от игровой.</p>
+
+        <ul class="fc-teacher-list">
+            <li><div><h3>Уровень 1 - Fashion Beginner</h3><p>Поиск вещи по одному условию.</p></div><a class="btn" href="game.html?mode=teacher&level=1">Открыть</a></li>
+            <li><div><h3>Уровень 2 - Fashion Stylist</h3><p>Несколько условий и образ из двух вещей.</p></div><a class="btn" href="game.html?mode=teacher&level=2">Открыть</a></li>
+            <li><div><h3>Уровень 3 - Fashion Designer</h3><p>Рисование в Canvas и использование вещи в задании.</p></div><a class="btn" href="game.html?mode=teacher&level=3">Открыть</a></li>
+            <li><div><h3>Canvas - проверка редактора</h3><p>Свободный гардероб: нарисовать, сохранить, надеть.</p></div><a class="btn" href="game.html?mode=teacher&level=sandbox">Открыть</a></li>
+            <li><div><h3>Экран результатов</h3><p>Результат последней тестовой игры.</p></div><a class="btn" href="result.html?mode=teacher">Открыть</a></li>
+            <li><div><h3>Рейтинг</h3><p>Результаты настоящих игроков (только просмотр).</p></div><a class="btn" href="result.html?view=rating&mode=teacher">Открыть</a></li>
+        </ul>
+
+        <div class="fc-teacher-actions">
+            <button id="btnResetTest" class="fc-btn fc-btn--ghost" type="button">Сбросить тестовые данные</button>
+            <a class="fc-btn" href="../index.html">В главное меню</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Мой сайт · Курсовая работа - Fashion Challenge</p>
+    </footer>
+    <script src="../js/storage.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/teacher.js"></script>
+</body>
+</html>

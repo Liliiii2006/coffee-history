@@ -22,6 +22,6 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
         newSession(name.slice(0, 20), 'player');
-        location.href = 'game.html';
+        location.href = 'pages/game.html';
     });
 });
